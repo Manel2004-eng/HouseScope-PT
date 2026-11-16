@@ -1,0 +1,254 @@
+# HouseScope PT — Análise do Mercado Imobiliário Português
+
+## 1. Descrição do Projeto
+
+O HouseScope PT é um projeto desenvolvido no âmbito da unidade curricular de Ciência de Dados da Universidade da Beira Interior.
+
+O objetivo principal é analisar o mercado imobiliário português através de técnicas de recolha, processamento, análise e visualização de dados.
+
+O projeto utiliza dados históricos de anúncios imobiliários e indicadores estatísticos oficiais.
+
+Pretende-se estudar a distribuição dos preços dos imóveis, as diferenças entre regiões, a influência das características dos imóveis e a evolução histórica dos preços.
+
+## 2. Elementos do Grupo
+
+| Aluno | Responsabilidade Principal |
+|---|---|
+| Manuel Machado | Recolha, importação e armazenamento dos dados |
+| Rodrigo Ventura | Limpeza, pré-processamento e engenharia de atributos |
+| Ricardo Oliveira | Análise exploratória, visualização e Machine Learning |
+
+Todos os elementos participam na integração, documentação e revisão final.
+
+## 3. Objetivos
+
+- Recolher e organizar dados imobiliários.
+- Implementar armazenamento em JSON.
+- Registar as operações através de logs.
+- Implementar recolhas periódicas através de APIs.
+- Identificar e tratar problemas de qualidade dos dados.
+- Analisar preços e características dos imóveis.
+- Comparar diferentes regiões de Portugal.
+- Estudar a evolução histórica dos preços.
+- Explorar modelos de Machine Learning para previsão de preços.
+
+## 4. Fontes de Dados
+
+### 4.1 Habitação.NET
+
+Website: https://www.habitacao.net/
+
+Página dos datasets: https://www.habitacao.net/dados/
+
+O projeto utiliza dados históricos de anúncios imobiliários disponibilizados pela Habitação.NET, obtidos a partir de conteúdos preservados pelo Arquivo.pt.
+
+Foram descarregados dois datasets:
+
+- habitacaopt_dataset_anuncios_arquivopt.csv.gz
+- habitacaopt_dataset_anuncios_complemento.csv.gz
+
+Os datasets contêm informações como:
+
+- Identificador do anúncio.
+- Data do anúncio.
+- Tipo de operação.
+- Tipo de habitação.
+- Área.
+- Preço.
+- Preço por metro quadrado.
+- Número de quartos.
+- Distrito.
+- Município.
+- Freguesia.
+
+Os dados representam anúncios históricos, não necessariamente imóveis atualmente disponíveis.
+
+### 4.2 Instituto Nacional de Estatística
+
+Website: https://www.ine.pt/
+
+O projeto também utiliza a API oficial do INE para consultar indicadores estatísticos relacionados com o mercado habitacional português.
+
+Indicador inicialmente selecionado:
+
+0011371 — Valor mediano das vendas de alojamentos familiares (Metodologia 2022).
+
+A consulta é efetuada através de pedidos HTTP GET.
+
+O indicador atualmente utilizado apresenta como último período disponível o ano de 2022.
+
+As consultas periódicas permitem registar observações da API, mas não significam necessariamente que os valores estatísticos sejam atualizados a cada execução.
+
+## 5. Estrutura do Projeto
+
+- data/external/: datasets originais descarregados.
+- data/raw/: dados importados e armazenados em JSON.
+- data/processed/: datasets tratados e preparados para análise.
+- logs/: registos das execuções.
+- notebooks/: notebooks de análise.
+- src/: programas Python.
+- requirements.txt: dependências Python.
+- .gitignore: ficheiros excluídos do Git.
+
+## 6. Preparação do Ambiente
+
+### 6.1 Criar o ambiente virtual
+
+```bash
+python3 -m venv venv
+```
+
+### 6.2 Ativar o ambiente virtual
+
+```bash
+source venv/bin/activate
+```
+
+### 6.3 Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+## 7. Importação dos Dados Históricos
+
+O programa responsável pela importação é:
+
+```text
+src/import_historical.py
+```
+
+Este programa:
+
+1. Lê datasets CSV comprimidos em GZIP.
+2. Processa os dados por blocos.
+3. Converte os registos para JSON.
+4. Guarda os ficheiros em data/raw/.
+5. Regista o progresso e os erros em logs.
+
+Para executar:
+
+```bash
+python src/import_historical.py
+```
+
+O dataset complementar foi processado integralmente, originando:
+
+- 1 889 480 registos.
+- 189 ficheiros JSON.
+
+Foi também efetuado um teste de importação dos primeiros 100 000 registos do dataset principal, originando 10 ficheiros JSON.
+
+Os valores em falta são representados por null nos JSON.
+
+## 8. Recolha de Dados através da API
+
+O programa responsável pela consulta da API é:
+
+```text
+src/collect_data.py
+```
+
+Para executar manualmente:
+
+```bash
+python src/collect_data.py
+```
+
+O programa:
+
+1. Contacta a API do INE.
+2. Obtém uma resposta JSON.
+3. Regista a data e hora da consulta.
+4. Calcula uma assinatura SHA-256 dos dados estatísticos.
+5. Guarda a resposta em data/raw/ine/.
+6. Regista a operação em logs/collection.log.
+
+## 9. Automatização
+
+Foi configurada uma tarefa cron no Ubuntu para executar periodicamente o programa de recolha.
+
+A expressão utilizada é:
+
+```cron
+0 * * * *
+```
+
+Esta expressão corresponde a uma execução no início de cada hora.
+
+A automatização depende de o WSL e o serviço cron estarem ativos.
+
+O funcionamento do agendamento foi testado com execuções automáticas de minuto a minuto, tendo sido confirmada a criação de novos JSON e respetivos logs.
+
+## 10. Logging
+
+O projeto utiliza a biblioteca logging do Python.
+
+Os principais ficheiros de registo são:
+
+- logs/import_historical.log
+- logs/collection.log
+- logs/cron.log
+
+Os logs permitem consultar as execuções realizadas, os resultados obtidos e eventuais erros.
+
+## 11. Pré-processamento
+
+A desenvolver pelo Rodrigo Ventura.
+
+Esta fase incluirá:
+
+- Análise de valores em falta.
+- Identificação de duplicados.
+- Normalização de variáveis.
+- Identificação de valores inconsistentes.
+- Análise de outliers.
+- Engenharia de atributos.
+- Exportação do dataset final em CSV.
+
+## 12. Análise Exploratória
+
+A desenvolver pelo Ricardo Oliveira.
+
+Serão estudados:
+
+- Distribuição dos preços.
+- Preços por distrito e município.
+- Preço por metro quadrado.
+- Diferenças entre tipos de imóveis.
+- Relação entre área e preço.
+- Evolução histórica dos anúncios.
+- Correlações entre variáveis.
+
+## 13. Machine Learning
+
+Está prevista a exploração de modelos de regressão para estimar preços imobiliários.
+
+Os modelos serão avaliados com métricas adequadas, como MAE, RMSE e R².
+
+## 14. Limitações
+
+- Os datasets Habitação.NET são históricos.
+- Os registos podem conter valores em falta e inconsistências.
+- Podem existir anúncios repetidos entre os datasets.
+- A data de importação não corresponde à data original do anúncio.
+- A API do INE não fornece anúncios individuais.
+- O indicador INE selecionado não é atualizado de hora a hora.
+- A automatização através do cron depende do funcionamento do WSL.
+
+## 15. Estado do Projeto
+
+- [x] Preparação do ambiente.
+- [x] Identificação das fontes históricas.
+- [x] Importação do dataset complementar.
+- [x] Teste de importação do dataset principal.
+- [x] Armazenamento em JSON.
+- [x] Implementação de logging.
+- [x] Consulta da API do INE.
+- [x] Teste de execução automática.
+- [ ] Validação de uma fonte adequada à monitorização de anúncios atuais.
+- [ ] Pré-processamento.
+- [ ] Análise exploratória.
+- [ ] Machine Learning.
+- [ ] Dashboard interativo.
+- [ ] Integração e revisão final.

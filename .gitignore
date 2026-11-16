@@ -1,0 +1,24 @@
+# Ambiente virtual
+venv/
+
+# Ficheiros temporários Python
+__pycache__/
+*.pyc
+
+# Datasets originais comprimidos
+data/external/*.gz
+
+# Logs gerados
+logs/*.log
+
+# JSON históricos gerados automaticamente
+data/raw/complemento/
+
+# JSON do dataset principal
+data/raw/arquivopt/
+
+# Recolhas periódicas do INE
+data/raw/ine/
+
+# JSON de teste
+data/raw/anuncios_historicos_teste.json
