@@ -7,7 +7,7 @@ import json
 import logging
 from datetime import datetime
 from pathlib import Path
-
+import argparse
 
 # ==========================================
 # 1. CONFIGURAÇÃO DO LOGGING
@@ -25,22 +25,62 @@ logging.basicConfig(
     encoding="utf-8"
 )
 
-logging.info("Início da importação do dataset complementar")
+logging.info("Início da importação do dados históricos")
 
 
 # ==========================================
-# 2. DEFINIR OS CAMINHOS
+# 2. CONFIGURAR ARGUMENTOS E CAMINHOS
 # ==========================================
 
-# Ficheiro CSV comprimido que vamos processar
-ficheiro_csv = Path(
-    "data/external/habitacaopt_dataset_anuncios_arquivopt.csv.gz"
+# Criar o sistema que recebe argumentos do terminal
+parser = argparse.ArgumentParser(
+    description="Importação dos datasets históricos do HouseScope PT"
 )
 
-# Pasta onde vamos guardar os JSON
-pasta_destino = Path("data/raw/arquivopt")
+# Permitir escolher o dataset
+parser.add_argument(
+    "--dataset",
+    choices=["complemento", "arquivopt"],
+    required=True,
+    help="Dataset que será importado"
+)
 
-# Criar a pasta, caso ainda não exista
+# Permitir escolher o número máximo de anúncios
+parser.add_argument(
+    "--limite",
+    type=int,
+    default=None,
+    help="Número máximo de anúncios a importar"
+)
+
+# Permitir escolher uma pasta de destino alternativa
+parser.add_argument(
+    "--destino",
+    type=Path,
+    default=None,
+    help="Pasta onde serão guardados os ficheiros JSON"
+)
+
+# Guardar os argumentos introduzidos no terminal
+args = parser.parse_args()
+
+# Validar o limite
+if args.limite is not None and args.limite <= 0:
+    parser.error("O limite deve ser um número inteiro positivo.")
+
+# Definir o ficheiro CSV escolhido
+ficheiro_csv = Path(
+    f"data/external/habitacaopt_dataset_anuncios_{args.dataset}.csv.gz"
+)
+
+# Usar a pasta indicada ou a pasta habitual do dataset
+pasta_destino = (
+    args.destino
+    if args.destino is not None
+    else Path(f"data/raw/{args.dataset}")
+)
+
+# Criar a pasta, caso não exista
 pasta_destino.mkdir(parents=True, exist_ok=True)
 
 
@@ -74,12 +114,11 @@ try:
 
     # Ler o CSV em blocos de 10 000 linhas
     blocos = pd.read_csv(
-        ficheiro_csv,
-        compression="gzip",
-        chunksize=tamanho_bloco,
-        nrows=100000
-    )
-
+    ficheiro_csv,
+    compression="gzip",
+    chunksize=tamanho_bloco,
+    nrows=args.limite
+)
     # Percorrer cada bloco de dados
     for numero_bloco, dados in enumerate(blocos, start=1):
 

@@ -22,3 +22,6 @@ data/raw/ine/
 
 # JSON de teste
 data/raw/anuncios_historicos_teste.json
+
+# Ficheiros JSON utilizados em testes
+data/raw/testes/

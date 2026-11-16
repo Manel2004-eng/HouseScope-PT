@@ -110,6 +110,34 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### 6.4 Obtenção dos datasets históricos
+
+Os datasets originais não estão incluídos no repositório GitHub,
+devido à sua dimensão.
+
+Para executar a importação, é necessário:
+
+1. Aceder a https://www.habitacao.net/dados/
+2. Descarregar os seguintes ficheiros:
+   - habitacaopt_dataset_anuncios_arquivopt.csv.gz
+   - habitacaopt_dataset_anuncios_complemento.csv.gz
+3. Colocar ambos na pasta `data/external/`.
+
+A estrutura deverá ser:
+
+```text
+data/
+└── external/
+    ├── habitacaopt_dataset_anuncios_arquivopt.csv.gz
+    └── habitacaopt_dataset_anuncios_complemento.csv.gz
+```
+
+Os ficheiros devem permanecer comprimidos em GZIP,
+uma vez que o programa Python consegue lê-los diretamente.
+
+A pasta `data/external/` está excluída do controlo de versões
+através do `.gitignore`.
+
 ## 7. Importação dos Dados Históricos
 
 O programa responsável pela importação é:
@@ -128,9 +156,16 @@ Este programa:
 
 Para executar:
 
+````markdown
+### Executar a importação
+
+O programa permite escolher o dataset, definir um limite de anúncios
+e indicar uma pasta de destino.
+
+**Importar todo o dataset complementar:**
+
 ```bash
-python src/import_historical.py
-```
+python src/import_historical.py --dataset complemento
 
 O dataset complementar foi processado integralmente, originando:
 
@@ -252,3 +287,47 @@ Os modelos serão avaliados com métricas adequadas, como MAE, RMSE e R².
 - [ ] Machine Learning.
 - [ ] Dashboard interativo.
 - [ ] Integração e revisão final.
+
+
+
+Guarda o ficheiro.
+
+### Passo 3 — Verificar as alterações
+
+No terminal, executa:
+
+```bash
+git status
+```
+
+Deverás ver algo semelhante a:
+
+```text
+modified: .gitignore
+modified: README.md
+modified: src/import_historical.py
+```
+
+Se aparecerem apenas esses três ficheiros, está tudo preparado.
+
+### Passo 4 — Guardar no GitHub
+
+Executa:
+
+```bash
+git add .gitignore README.md src/import_historical.py
+```
+
+```bash
+git commit -m "Improve historical data import configuration and documentation"
+```
+
+```bash
+git push origin main
+```
+
+Assim, as alterações ficam disponíveis no repositório partilhado.
+
+**Envia-me o resultado do `git status` antes de fazeres o commit.** Quero confirmar que não estamos a incluir ficheiros de dados desnecessários.
+
+Depois vamos realizar uma verificação da qualidade dos dados importados e preparar a passagem da tua parte ao Rodrigo.
