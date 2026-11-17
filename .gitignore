@@ -25,3 +25,7 @@ data/raw/anuncios_historicos_teste.json
 
 # Ficheiros JSON utilizados em testes
 data/raw/testes/
+
+# Datasets do projeto
+data/external/
+data/processed/
