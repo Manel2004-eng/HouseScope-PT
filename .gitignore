@@ -29,3 +29,10 @@ data/raw/testes/
 # Datasets do projeto
 data/external/
 data/processed/
+
+# Configuração de IDEs
+.idea/
+.vscode/
+
+# Ambiente virtual criado pelo IDE
+.venv/
