@@ -10,6 +10,11 @@ soupsieve==4.1.1
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
-
 scikit-learn==1.9.1
 joblib==1.6.0
+# Análise exploratória e dashboard (Ricardo Oliveira)
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+streamlit==1.68.0
+jupyter==1.1.1

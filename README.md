@@ -15,8 +15,8 @@ Pretende-se estudar a distribuição dos preços dos imóveis, as diferenças en
 | Aluno | Responsabilidade Principal |
 |---|---|
 | Manuel Machado | Recolha, importação e armazenamento dos dados |
-| Rodrigo Ventura | Limpeza, pré-processamento e engenharia de atributos |
-| Ricardo Oliveira | Análise exploratória, visualização e Machine Learning |
+| Rodrigo Ventura | Limpeza, pré-processamento, engenharia de atributos e Machine Learning |
+| Ricardo Oliveira | Análise exploratória, visualização e dashboard interativo |
 
 Todos os elementos participam na integração, documentação e revisão final.
 
@@ -85,8 +85,13 @@ As consultas periódicas permitem registar observações da API, mas não signif
 - data/raw/: dados importados e armazenados em JSON.
 - data/processed/: datasets tratados e preparados para análise.
 - logs/: registos das execuções.
-- notebooks/: notebooks de análise.
-- src/: programas Python.
+- models/: modelo de Machine Learning treinado (`hgb_modelo_final.joblib`).
+- notebooks/: notebooks da análise exploratória (secções 1 a 5).
+- reports/figures/: gráficos produzidos pela análise exploratória.
+- reports/tables/: tabelas de resultados da análise exploratória (CSV).
+- src/: programas Python de recolha, pré-processamento e Machine Learning.
+- src/eda/: módulos partilhados pela análise exploratória e pelo dashboard.
+- app/: dashboard interativo em Streamlit.
 - requirements.txt: dependências Python.
 - .gitignore: ficheiros excluídos do Git.
 
@@ -229,9 +234,9 @@ Os logs permitem consultar as execuções realizadas, os resultados obtidos e ev
 
 ## 11. Pré-processamento
 
-A desenvolver pelo Rodrigo Ventura.
+Desenvolvido pelo Rodrigo Ventura. As instruções de execução estão em `GUIA_RODRIGO.md`.
 
-Esta fase incluirá:
+Esta fase incluiu:
 
 - Análise de valores em falta.
 - Identificação de duplicados.
@@ -243,25 +248,50 @@ Esta fase incluirá:
 
 ## 12. Análise Exploratória
 
-A desenvolver pelo Ricardo Oliveira.
+Desenvolvida pelo Ricardo Oliveira, nos notebooks da pasta `notebooks/`:
 
-Serão estudados:
+| Notebook | Conteúdo | Questões de investigação |
+|---|---|---|
+| `01_visao_geral_qualidade.ipynb` | Volume de anúncios por ano, valores em falta, anúncios repetidos, estatísticas descritivas, valores extremos e consistência da localização | RQ3, RQ4 |
+| `02_precos_regioes_tipos.ipynb` | Distribuição dos preços; comparação entre distritos, municípios, apartamentos e moradias | RQ1 |
+| `03_caracteristicas_preco.ipynb` | Relação do preço com a área, a tipologia e a localização; correlações | RQ2 |
+| `04_evolucao_temporal.ipynb` | Evolução do preço e do preço por m² entre 2012 e 2023, por tipo e por distrito | RQ4 |
+| `05_anuncio_vs_ine.ipynb` | Comparação entre preços pedidos nos anúncios e preços de venda do INE (2022) | RQ1, RQ4 |
 
-- Distribuição dos preços.
-- Preços por distrito e município.
-- Preço por metro quadrado.
-- Diferenças entre tipos de imóveis.
-- Relação entre área e preço.
-- Evolução histórica dos anúncios.
-- Correlações entre variáveis.
+Todos os valores dos anúncios são **preços pedidos**, não preços de transação. A secção 5 compara-os com os preços de venda do INE.
+
+### Executar a análise exploratória
+
+Os notebooks precisam dos datasets processados em `data/processed/` e, para a secção 5, de pelo menos um ficheiro do INE em `data/raw/ine/`.
+
+```bash
+python src/eda/check_data.py
+python -m nbconvert --to notebook --execute --inplace notebooks/01_visao_geral_qualidade.ipynb
+```
+
+O mesmo comando serve para os restantes notebooks. Os gráficos são gravados em `reports/figures/` e as tabelas em `reports/tables/`.
 
 ## 13. Machine Learning
 
-Está prevista a exploração de modelos de regressão para estimar preços imobiliários.
+Desenvolvido pelo Rodrigo Ventura. As instruções de execução estão em `GUIA_RODRIGO.md`.
 
-Os modelos serão avaliados com métricas adequadas, como MAE, RMSE e R².
+O modelo final é um Histogram Gradient Boosting, guardado em `models/hgb_modelo_final.joblib`. No conjunto de teste (anúncios de 2023) obteve um MAE de 172.654 €, um R² de 0,545 e um erro percentual absoluto mediano de 30%.
 
-## 14. Limitações
+## 14. Dashboard Interativo
+
+Desenvolvido pelo Ricardo Oliveira em Streamlit (`app/dashboard.py`), com três páginas:
+
+- **Visão geral:** indicadores principais e distribuição dos preços.
+- **Exploração:** filtros por período, distrito e tipo de imóvel, com gráficos interativos.
+- **Previsão de preço:** estimativa do preço pedido com o modelo treinado pelo Rodrigo Ventura, sem novo treino.
+
+```bash
+python -m streamlit run app/dashboard.py
+```
+
+O dashboard abre no browser em `http://localhost:8501`.
+
+## 15. Limitações
 
 - Os datasets Habitação.NET são históricos.
 - Os registos podem conter valores em falta e inconsistências.
@@ -270,8 +300,12 @@ Os modelos serão avaliados com métricas adequadas, como MAE, RMSE e R².
 - A API do INE não fornece anúncios individuais.
 - O indicador INE selecionado não é atualizado de hora a hora.
 - A automatização através do cron depende do funcionamento do WSL.
+- Os preços dos anúncios são preços pedidos, tipicamente 20% a 35% superiores aos preços de venda do INE no mesmo município (2022).
+- A partir de 2020, em grande parte dos anúncios o município foi substituído pelo nome do distrito.
+- Existem erros de localização causados por freguesias com o mesmo nome em municípios diferentes.
+- O número de anúncios varia muito entre anos, e a maioria (71%) é de 2020–2023.
 
-## 15. Estado do Projeto
+## 16. Estado do Projeto
 
 - [x] Preparação do ambiente.
 - [x] Identificação das fontes históricas.
@@ -282,52 +316,8 @@ Os modelos serão avaliados com métricas adequadas, como MAE, RMSE e R².
 - [x] Consulta da API do INE.
 - [x] Teste de execução automática.
 - [ ] Validação de uma fonte adequada à monitorização de anúncios atuais.
-- [ ] Pré-processamento.
-- [ ] Análise exploratória.
-- [ ] Machine Learning.
-- [ ] Dashboard interativo.
+- [x] Pré-processamento.
+- [x] Análise exploratória.
+- [x] Machine Learning.
+- [x] Dashboard interativo.
 - [ ] Integração e revisão final.
-
-
-
-Guarda o ficheiro.
-
-### Passo 3 — Verificar as alterações
-
-No terminal, executa:
-
-```bash
-git status
-```
-
-Deverás ver algo semelhante a:
-
-```text
-modified: .gitignore
-modified: README.md
-modified: src/import_historical.py
-```
-
-Se aparecerem apenas esses três ficheiros, está tudo preparado.
-
-### Passo 4 — Guardar no GitHub
-
-Executa:
-
-```bash
-git add .gitignore README.md src/import_historical.py
-```
-
-```bash
-git commit -m "Improve historical data import configuration and documentation"
-```
-
-```bash
-git push origin main
-```
-
-Assim, as alterações ficam disponíveis no repositório partilhado.
-
-**Envia-me o resultado do `git status` antes de fazeres o commit.** Quero confirmar que não estamos a incluir ficheiros de dados desnecessários.
-
-Depois vamos realizar uma verificação da qualidade dos dados importados e preparar a passagem da tua parte ao Rodrigo.
