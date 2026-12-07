@@ -1,0 +1,376 @@
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261116_173002_600305.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261116_173102_350679.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261116_173202_280030.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261116_173301_981880.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261123_160002_556849.json
+A contactar a API do INE...
+Erro durante a recolha: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/src/collect_data.py", line 68, in <module>
+    resposta = requests.get(
+               ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261123_230002_359535.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_000002_332585.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_120008_494781.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_150008_651506.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_160002_048671.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_170009_179514.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_180003_878932.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261124_230002_955518.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261125_000002_800998.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261125_010003_282362.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261125_020003_076422.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261125_120002_305768.json
+A contactar a API do INE...
+Erro durante a recolha: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/src/collect_data.py", line 68, in <module>
+    resposta = requests.get(
+               ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261125_160003_029012.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261126_000002_796735.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261126_120008_706061.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261126_170004_331123.json
+A contactar a API do INE...
+Erro durante a recolha: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 963, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/src/collect_data.py", line 68, in <module>
+    resposta = requests.get(
+               ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='www.ine.pt', port=443): Max retries exceeded with url: /ine/json_indicador/pindica.jsp?op=2&varcd=0011371&lang=PT (Caused by NameResolutionError("HTTPSConnection(host='www.ine.pt', port=443): Failed to resolve 'www.ine.pt' ([Errno -3] Temporary failure in name resolution)"))
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261201_190003_029754.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261202_120002_796591.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261202_150002_005170.json
+A contactar a API do INE...
+Dados recebidos com sucesso!
+JSON guardado com sucesso!
+Ficheiro: data/raw/ine/ine_20261205_170003_065207.json
+A contactar a API do INE...
+Erro durante a recolha: HTTPSConnectionPool(host='www.ine.pt', port=443): Read timed out. (read timeout=30)
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 1457, in getresponse
+    response.begin()
+  File "/usr/lib/python3.12/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 707, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1265, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ssl.py", line 1117, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='www.ine.pt', port=443): Read timed out. (read timeout=30)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/manuel/HouseScope-PT/src/collect_data.py", line 68, in <module>
+    resposta = requests.get(
+               ^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manuel/HouseScope-PT/venv/lib/python3.12/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='www.ine.pt', port=443): Read timed out. (read timeout=30)

@@ -1,5 +1,11 @@
 # HouseScope PT — Análise do Mercado Imobiliário Português
 
+## Notebook principal
+
+[HouseScope-PT — Notebook Final](notebooks/HouseScope_PT_Final.ipynb)
+
+Os restantes notebooks constituem material complementar da análise exploratória.
+
 ## 1. Descrição do Projeto
 
 O HouseScope PT é um projeto desenvolvido no âmbito da unidade curricular de Ciência de Dados da Universidade da Beira Interior.
@@ -86,7 +92,7 @@ As consultas periódicas permitem registar observações da API, mas não signif
 - data/processed/: datasets tratados e preparados para análise.
 - logs/: registos das execuções.
 - models/: modelo de Machine Learning treinado (`hgb_modelo_final.joblib`).
-- notebooks/: notebooks da análise exploratória (secções 1 a 5).
+- notebooks/: notebook principal (`HouseScope_PT_Final.ipynb`) e notebooks complementares da análise exploratória (secções 1 a 5).
 - reports/figures/: gráficos produzidos pela análise exploratória.
 - reports/tables/: tabelas de resultados da análise exploratória (CSV).
 - src/: programas Python de recolha, pré-processamento e Machine Learning.
@@ -143,6 +149,18 @@ uma vez que o programa Python consegue lê-los diretamente.
 A pasta `data/external/` está excluída do controlo de versões
 através do `.gitignore`.
 
+### 6.5 Executar o notebook principal
+
+Os dados processados e os ficheiros JSON do INE foram adicionados à branch de entrega. Para consultar os resultados já preparados, não é necessário repetir a importação histórica nem o treino do modelo.
+
+A partir da raiz do projeto, com o ambiente virtual ativo, executar:
+
+```bash
+python -m nbconvert --to notebook --execute --inplace notebooks/HouseScope_PT_Final.ipynb
+```
+
+Em alternativa, abrir o notebook no VS Code ou no Jupyter, selecionar o ambiente virtual e executar todas as células. Se necessário, instalar as dependências de execução de notebooks com `python -m pip install nbconvert ipykernel`.
+
 ## 7. Importação dos Dados Históricos
 
 O programa responsável pela importação é:
@@ -159,9 +177,6 @@ Este programa:
 4. Guarda os ficheiros em data/raw/.
 5. Regista o progresso e os erros em logs.
 
-Para executar:
-
-````markdown
 ### Executar a importação
 
 O programa permite escolher o dataset, definir um limite de anúncios
@@ -171,6 +186,7 @@ e indicar uma pasta de destino.
 
 ```bash
 python src/import_historical.py --dataset complemento
+```
 
 O dataset complementar foi processado integralmente, originando:
 
@@ -230,7 +246,7 @@ Os principais ficheiros de registo são:
 - logs/collection.log
 - logs/cron.log
 
-Os logs permitem consultar as execuções realizadas, os resultados obtidos e eventuais erros.
+Os logs permitem consultar as execuções realizadas, os resultados obtidos e eventuais erros. A inclusão dos registos originais das recolhas no repositório de entrega está pendente de confirmação.
 
 ## 11. Pré-processamento
 
@@ -258,7 +274,7 @@ Desenvolvida pelo Ricardo Oliveira, nos notebooks da pasta `notebooks/`:
 | `04_evolucao_temporal.ipynb` | Evolução do preço e do preço por m² entre 2012 e 2023, por tipo e por distrito | RQ4 |
 | `05_anuncio_vs_ine.ipynb` | Comparação entre preços pedidos nos anúncios e preços de venda do INE (2022) | RQ1, RQ4 |
 
-Todos os valores dos anúncios são **preços pedidos**, não preços de transação. A secção 5 compara-os com os preços de venda do INE.
+Todos os valores dos anúncios são **preços pedidos**, não preços de transação. O notebook complementar 05 compara-os com os preços de venda do INE.
 
 ### Executar a análise exploratória
 
@@ -276,6 +292,8 @@ O mesmo comando serve para os restantes notebooks. Os gráficos são gravados em
 Desenvolvido pelo Rodrigo Ventura. As instruções de execução estão em `GUIA_RODRIGO.md`.
 
 O modelo final é um Histogram Gradient Boosting, guardado em `models/hgb_modelo_final.joblib`. No conjunto de teste (anúncios de 2023) obteve um MAE de 172.654 €, um R² de 0,545 e um erro percentual absoluto mediano de 30%.
+
+O modelo estima preços pedidos em anúncios históricos, não preços de transação nem avaliações profissionais de imóveis.
 
 ## 14. Dashboard Interativo
 
@@ -300,7 +318,7 @@ O dashboard abre no browser em `http://localhost:8501`.
 - A API do INE não fornece anúncios individuais.
 - O indicador INE selecionado não é atualizado de hora a hora.
 - A automatização através do cron depende do funcionamento do WSL.
-- Os preços dos anúncios são preços pedidos, tipicamente 20% a 35% superiores aos preços de venda do INE no mesmo município (2022).
+- Os preços dos anúncios são preços pedidos, enquanto os indicadores do INE representam preços de venda. As diferenças observadas em 2022 não correspondem necessariamente a margens de negociação, dado que as fontes representam conjuntos distintos de imóveis.
 - A partir de 2020, em grande parte dos anúncios o município foi substituído pelo nome do distrito.
 - Existem erros de localização causados por freguesias com o mesmo nome em municípios diferentes.
 - O número de anúncios varia muito entre anos, e a maioria (71%) é de 2020–2023.
@@ -320,4 +338,5 @@ O dashboard abre no browser em `http://localhost:8501`.
 - [x] Análise exploratória.
 - [x] Machine Learning.
 - [x] Dashboard interativo.
-- [ ] Integração e revisão final.
+- [x] Integração do notebook principal.
+- [ ] Revisão final e submissão.
