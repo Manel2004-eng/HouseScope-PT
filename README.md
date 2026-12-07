@@ -325,18 +325,21 @@ O dashboard abre no browser em `http://localhost:8501`.
 
 ## 16. Estado do Projeto
 
-- [x] Preparação do ambiente.
-- [x] Identificação das fontes históricas.
-- [x] Importação do dataset complementar.
-- [x] Teste de importação do dataset principal.
-- [x] Armazenamento em JSON.
-- [x] Implementação de logging.
-- [x] Consulta da API do INE.
-- [x] Teste de execução automática.
-- [ ] Validação de uma fonte adequada à monitorização de anúncios atuais.
-- [x] Pré-processamento.
-- [x] Análise exploratória.
-- [x] Machine Learning.
-- [x] Dashboard interativo.
-- [x] Integração do notebook principal.
-- [ ] Revisão final e submissão.
+O projeto contempla as seguintes componentes:
+
+- Recolha e importação de dados históricos.
+- Armazenamento de dados em formato JSON.
+- Recolha periódica de indicadores através da API do INE.
+- Registo das operações através de logs.
+- Limpeza e pré-processamento dos dados.
+- Análise exploratória e visualização de dados.
+- Desenvolvimento e avaliação de modelos de Machine Learning.
+- Dashboard interativo em Streamlit.
+- Notebook principal com a documentação do projeto.
+
+## 17. Trabalho Futuro
+
+- Integração de uma fonte de anúncios imobiliários atuais.
+- Melhoria da qualidade e consistência dos dados geográficos.
+- Atualização periódica dos datasets.
+- Otimização dos modelos de previsão de preços.
